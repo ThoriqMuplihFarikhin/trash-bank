@@ -1,0 +1,537 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/**/*';
+@source '../../../../resources/views/livewire/**/*';
+@source '../../../../app/Livewire/**/*';
+@source '../../../../vendor/diogogpinto/filament-auth-ui-enhancer/resources/**/*.blade.php';
+/*
+|--------------------------------------------------------------------------
+| FILAMENT THEME – DEEP PURPLE CONCEPT
+|--------------------------------------------------------------------------
+| Prefix Guide:
+| fi     : Filament core
+| fi-ac  : Actions package
+| fi-fo  : Forms package
+| fi-in  : Infolists package
+| fi-no  : Notifications package
+| fi-sc  : Schema package
+| fi-ta  : Tables package
+| fi-wi  : Widgets package
+|
+| Abbreviation:
+| btn    : Button
+| col    : Column
+| ctn    : Container
+| wrp    : Wrapper
+|--------------------------------------------------------------------------
+| Theme Identity:
+| - Light Mode : Putih + Lavender + Indigo lembut
+| - Dark Mode  : Slate gelap + Aura Deep Purple
+| - Karakter   : Elegan, institusional, tenang, profesional
+|--------------------------------------------------------------------------
+*/
+
+
+/* ================== GLOBAL PAGE ================== */
+.fi-page {
+    @apply bg-transparent;
+}
+
+/* ================== MAIN CONTAINER ================== */
+.fi-layout {
+    @apply bg-transparent;
+}
+
+.fi-main-ctn {
+    @apply bg-linear-to-br
+           from-slate-100 via-white to-indigo-200
+           dark:from-slate-800 dark:via-slate-800 dark:to-indigo-950;
+}
+
+/* <main> harus transparan agar gradasi terlihat */
+.fi-main {
+    @apply bg-transparent;
+}
+
+
+/* ================== SIDEBAR ================== */
+.fi-sidebar {
+    @apply text-slate-900 dark:text-slate-100
+           border-r border-indigo-200/40 dark:border-indigo-900/40;
+
+    background: linear-gradient(
+        180deg,
+        rgba(248, 250, 252, 0.98),
+        rgba(238, 242, 255, 0.92),
+        rgba(224, 231, 255, 0.85),
+        rgba(199, 210, 254, 0.8)
+    );
+
+    box-shadow:
+        inset 0 60px 60px -60px rgba(99, 102, 241, 0.25),
+        inset 0 -60px 60px -60px rgba(79, 70, 229, 0.25);
+}
+
+.dark .fi-sidebar {
+    background: linear-gradient(
+        180deg,
+        rgba(2, 6, 23, 0.98),
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 27, 75, 0.9),
+        rgba(49, 46, 129, 0.85)
+    );
+
+    box-shadow:
+        inset 0 60px 60px -60px rgba(139, 92, 246, 0.25),
+        inset 0 -60px 60px -60px rgba(99, 102, 241, 0.25);
+}
+
+.fi-sidebar-ctn {
+    @apply bg-transparent;
+}
+
+.fi-sidebar-item {
+    @apply rounded-xl mx-2 my-0.5
+           text-slate-800 dark:text-slate-200
+           transition-all duration-200;
+}
+
+.fi-sidebar-item:hover {
+    @apply bg-indigo-200/40 dark:bg-indigo-800/40;
+}
+
+.fi-sidebar-item.fi-active {
+    @apply bg-linear-to-r from-indigo-600 to-violet-600
+           text-white
+           shadow-md;
+}
+
+/* Dark mode active – elegan & kontras */
+.dark .fi-sidebar-item.fi-active {
+    @apply bg-white/90
+           text-indigo-900
+           shadow-lg
+           ring-2 ring-indigo-400/60;
+}
+
+
+/* ================== TOPBAR ================== */
+.fi-topbar {
+    background: linear-gradient(
+        to right,
+        rgba(248, 250, 252, 0.95),
+        rgba(238, 242, 255, 0.9),
+        rgba(224, 231, 255, 0.85),
+        rgba(199, 210, 254, 0.8)
+    );
+
+    @apply backdrop-blur
+           border-b border-indigo-200/60
+           shadow-sm;
+}
+
+.dark .fi-topbar {
+    background: linear-gradient(
+        to right,
+        rgba(2, 6, 23, 0.95),
+        rgba(15, 23, 42, 0.9),
+        rgba(30, 27, 75, 0.85),
+        rgba(49, 46, 129, 0.8)
+    );
+
+    @apply border-indigo-900/60;
+}
+
+
+/* ================== PAGE INNER ================== */
+.fi-page-main,
+.fi-page-content {
+    @apply bg-transparent;
+}
+
+
+/* ================== SECTION ================== */
+.fi-section {
+    @apply rounded-2xl
+           border border-indigo-200/30 dark:border-indigo-900/30
+           bg-white/60 dark:bg-slate-900/40
+           shadow-sm;
+}
+
+.fi-section-header {
+    @apply border-b border-indigo-200/40 dark:border-indigo-900/40
+           bg-linear-to-r from-indigo-50/80 to-white/80
+           dark:from-indigo-950/40 dark:to-slate-900/40;
+}
+
+.fi-section-header-heading {
+    @apply text-indigo-800 dark:text-indigo-300;
+}
+
+.fi-section-header-description {
+    @apply text-indigo-600/80 dark:text-indigo-400/80;
+}
+
+
+/* ================== FORMS ================== */
+.fi-fo-card,
+.fi-wi-card,
+.fi-in-card {
+    @apply rounded-2xl
+           border border-indigo-200/30 dark:border-indigo-900/30
+           shadow-sm
+           bg-white/70 dark:bg-slate-900/60;
+}
+
+.fi-fo-field {
+    @apply rounded-xl;
+}
+
+.fi-input-wrp {
+    @apply rounded-xl
+           border border-indigo-200/40 dark:border-indigo-900/40
+           bg-white/80 dark:bg-slate-900/70;
+}
+
+.fi-input,
+.fi-select-input-btn {
+    @apply rounded-xl
+           focus:ring-2 focus:ring-indigo-400
+           focus:border-indigo-400;
+}
+
+.fi-dropdown-panel {
+    @apply rounded-xl
+           border border-indigo-200/40 dark:border-indigo-900/40
+           bg-white dark:bg-slate-900
+           shadow-xl;
+}
+
+.fi-dropdown-list-item:hover {
+    @apply bg-indigo-100/70 dark:bg-indigo-900/40;
+}
+
+.fi-dropdown-list-item.fi-selected {
+    @apply bg-linear-to-r from-indigo-600 to-violet-600 text-white;
+}
+
+
+/* ================== BUTTONS ================== */
+.fi-btn,
+.fi-ac-btn {
+    @apply rounded-xl
+           bg-linear-to-r from-indigo-600 to-violet-600
+           text-white
+           hover:from-indigo-700 hover:to-violet-700
+           shadow-sm hover:shadow-md
+           transition;
+}
+
+
+
+/* ================== GLOBAL SCROLLBAR ================== */
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(79, 70, 229, 0.6) transparent;
+}
+
+/* Chrome / Edge / Safari */
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        to bottom,
+        rgba(79, 70, 229, 0.4),
+        rgba(124, 58, 237, 0.8)
+    );
+    border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        to bottom,
+        rgba(79, 70, 229, 0.6),
+        rgba(124, 58, 237, 1)
+    );
+}
+
+
+/* ================== TRANSPARENT GRID WRAPPER ================== */
+.fi-wi,
+.fi-wi > section,
+.fi-wi-stats-overview,
+.fi-wi-stats-overview > div,
+.fi-section-content-ctn,
+.fi-section-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+
+/* ================== TABLE INNER GRADIENT ================== */
+
+/* Header container */
+.fi-ta-header-ctn {
+    background: linear-gradient(
+        180deg,
+        rgba(238, 242, 255, 0.95),
+        rgba(224, 231, 255, 0.85),
+        rgba(199, 210, 254, 0.75)
+    );
+    border-bottom: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.dark .fi-ta-header-ctn {
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 27, 75, 0.85),
+        rgba(49, 46, 129, 0.75)
+    );
+    border-bottom-color: rgba(99, 102, 241, 0.45);
+}
+
+/* Body / content area */
+.fi-ta-content-ctn {
+    background: linear-gradient(
+        180deg,
+        rgba(238, 242, 255, 0.85),
+        rgba(224, 231, 255, 0.75),
+        rgba(199, 210, 254, 0.65)
+    );
+}
+
+.dark .fi-ta-content-ctn {
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.85),
+        rgba(30, 27, 75, 0.75),
+        rgba(49, 46, 129, 0.65)
+    );
+}
+
+/* Table element itself */
+.fi-ta-content-ctn table {
+    background: transparent;
+}
+
+/* THEAD */
+.fi-ta-content-ctn table thead {
+    background: transparent;
+}
+
+.fi-ta-content-ctn table thead th {
+    color: rgb(67, 56, 202); /* indigo-700 */
+    font-weight: 600;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.dark .fi-ta-content-ctn table thead th {
+    color: rgb(199, 210, 254); /* indigo-200 */
+    border-bottom-color: rgba(99, 102, 241, 0.45);
+}
+
+/* TBODY – warna normal */
+.fi-ta-content-ctn table tbody {
+    background: linear-gradient(
+        180deg,
+        rgba(238, 242, 255, 0.55),
+        rgba(224, 231, 255, 0.45),
+        rgba(199, 210, 254, 0.35)
+    );
+}
+
+.dark .fi-ta-content-ctn table tbody {
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.55),
+        rgba(30, 27, 75, 0.45),
+        rgba(49, 46, 129, 0.35)
+    );
+}
+
+/* Baris normal */
+.fi-ta-content-ctn table tbody tr {
+    background: transparent;
+}
+
+/* Baris hover */
+.fi-ta-content-ctn table tbody tr:hover {
+    background: linear-gradient(
+        to right,
+        rgba(199, 210, 254, 0.45),
+        rgba(224, 231, 255, 0.45),
+        rgba(238, 242, 255, 0.45)
+    );
+}
+
+.dark .fi-ta-content-ctn table tbody tr:hover {
+    background: linear-gradient(
+        to right,
+        rgba(49, 46, 129, 0.45),
+        rgba(30, 27, 75, 0.45),
+        rgba(15, 23, 42, 0.45)
+    );
+}
+
+/* Footer / pagination */
+.fi-ta-ctn > div > nav {
+    background: linear-gradient(
+        180deg,
+        rgba(199, 210, 254, 0.75),
+        rgba(224, 231, 255, 0.85),
+        rgba(238, 242, 255, 0.95)
+    );
+    border-top: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.dark .fi-ta-ctn > div > nav {
+    background: linear-gradient(
+        180deg,
+        rgba(49, 46, 129, 0.75),
+        rgba(30, 27, 75, 0.85),
+        rgba(15, 23, 42, 0.95)
+    );
+    border-top-color: rgba(99, 102, 241, 0.45);
+}
+
+/* ================== FORM LABEL TRANSPARENT ================== */
+
+/* Wrapper label */
+.fi-fo-field-label-wrp {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Teks label */
+.fi-fo-field-label {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* ================== AUTH PANEL (Auth UI Enhancer) ================== */
+.custom-auth-form-panel {
+    background: linear-gradient(
+        135deg,
+        rgba(248, 250, 252, 0.98),
+        rgba(238, 242, 255, 0.95),
+        rgba(224, 231, 255, 0.9),
+        rgba(199, 210, 254, 0.85)
+    ) !important;
+}
+
+.dark .custom-auth-form-panel {
+    background: linear-gradient(
+        135deg,
+        rgba(2, 6, 23, 0.98),
+        rgba(15, 23, 42, 0.95),
+        rgba(30, 27, 75, 0.9),
+        rgba(49, 46, 129, 0.85)
+    ) !important;
+}
+/* Fix select option visibility */
+select option {
+    color: #0f172a; /* slate-900 */
+    background-color: #ffffff;
+}
+
+.dark select option {
+    color: #e5e7eb; /* slate-200 */
+    background-color: #020617; /* slate-950 */
+}
+.fi-input-wrp:focus-within,
+.fi-input-wrp:hover {
+    --tw-ring-color: rgb(99 102 241 / 0.6) !important; /* indigo */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+    border-color: rgb(99 102 241) !important;
+}
+/* File upload container */
+.fi-fo-file-upload {
+    @apply rounded-2xl
+           border border-indigo-200/40 dark:border-indigo-900/40
+           bg-white/60 dark:bg-slate-900/50;
+}
+
+/* Item file */
+.fi-fo-file-upload-item {
+    @apply rounded-xl
+           bg-white/70 dark:bg-slate-900/70
+           border border-indigo-200/30 dark:border-indigo-900/30
+           shadow-sm
+           transition-all;
+}
+
+.fi-fo-file-upload-item:hover {
+    @apply shadow-md
+           border-indigo-400/60 dark:border-indigo-500/60;
+}
+
+/* Preview image */
+.fi-fo-file-upload-item-preview {
+    @apply rounded-lg
+           overflow-hidden
+           ring-1 ring-indigo-200/50 dark:ring-indigo-900/50;
+}
+
+/* Empty state / drop area */
+.fi-fo-file-upload-dropzone {
+    @apply rounded-xl
+           border-2 border-dashed border-indigo-300/60 dark:border-indigo-700/60
+           bg-indigo-50/40 dark:bg-indigo-950/30
+           text-indigo-700 dark:text-indigo-300;
+}
+
+.fi-fo-file-upload-dropzone:hover {
+    @apply bg-indigo-100/60 dark:bg-indigo-900/40;
+}
+/* Tombol select (yang tertutup) */
+.fi-select-input-btn {
+    @apply rounded-xl
+           bg-slate-900/80 dark:bg-slate-900/70
+           text-slate-100
+           border border-indigo-400/40
+           shadow-sm;
+}
+/* Native select inside custom wrapper */
+.fi-input-wrp select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: transparent;
+    color: rgb(224 231 255); /* indigo-100 */
+}
+
+/* Option default */
+.fi-input-wrp select option {
+    background-color: rgb(15 23 42); /* slate-900 */
+    color: rgb(224 231 255);         /* indigo-100 */
+    padding: 8px 12px;
+}
+
+/* Hover (tidak semua browser patuh, tapi bantu di Chrome) */
+.fi-input-wrp select option:hover {
+    background-color: rgba(99, 102, 241, 0.35); /* indigo */
+    color: #ffffff;
+}
+
+/* Selected option */
+.fi-input-wrp select option:checked {
+    background-color: rgb(99 102 241);
+    color: #ffffff;
+}
